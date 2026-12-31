@@ -178,7 +178,7 @@ async function requestBuildoraAI(task,prompt,outputId,buttonId){
  const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({task,prompt})});const data=await response.json().catch(()=>({}));
  if(!response.ok){out.textContent=data.error||'AI is not connected yet. Your content has not been processed by an AI model.';return}
  out.textContent=data.result||'The AI service returned no text.';
- }catch(error){out.textContent='Could not reach the BuildoraAI AI endpoint. Check that this tool's server function has been deployed.'}
+ }catch(error){out.textContent='Could not reach the BuildoraAI AI endpoint. Check that this tool server function has been deployed.'}
  finally{btn.disabled=false;btn.textContent=old}
 }
 function wireTool(key){
